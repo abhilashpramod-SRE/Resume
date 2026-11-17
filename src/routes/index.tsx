@@ -4,20 +4,36 @@ import { createFileRoute } from "@tanstack/react-router";
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "Abhilash Pramod | Senior Site Reliability Engineer" },
+      {
+        name: "description",
+        content:
+          "Abhilash Pramod is a Senior Site Reliability Engineer with 11+ years across AWS, Kubernetes, cloud platforms, and production reliability.",
+      },
+      { property: "og:title", content: "Abhilash Pramod | Senior Site Reliability Engineer" },
+      {
+        property: "og:description",
+        content:
+          "Senior Site Reliability Engineer with 11+ years across cloud infrastructure, Kubernetes platforms, production reliability, and release orchestration.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <main className="fixed inset-0 bg-background">
+      <iframe
+        className="block size-full border-0"
+        src="/portfolio.html"
+        title="Abhilash Pramod — Senior Site Reliability Engineer portfolio"
       />
-    </div>
+    </main>
   );
 }
