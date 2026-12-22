@@ -210,13 +210,14 @@
     .wrap { width: min(calc(100% - 72px), var(--content-width)); }
     .topbar { background: var(--paper); border-color: var(--line); }
     .nav-shell { gap: 18px; }
+    .wordmark { order: 1; }
     .wordmark { gap: 10px; color: var(--ink); }
     .wordmark-mark { width: auto; height: auto; border: 0; border-radius: 0; color: var(--teal); font-size: 15px; font-weight: 800; }
-    .nav-links { gap: 25px; }
+    .nav-links { order: 2; gap: 25px; }
     .nav-links a { color: var(--muted); font-size: 12px; }
     .nav-links a:hover, .nav-links a[aria-current="location"] { color: var(--teal); }
     .nav-links a[aria-current="location"]::after { background: var(--teal); }
-    .nav-download { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 8px; padding: 8px 13px; border: 1px solid var(--line-bright); border-radius: var(--radius); color: var(--ink); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .nav-download { order: 3; display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 8px; padding: 8px 13px; border: 1px solid var(--line-bright); border-radius: var(--radius); color: var(--ink); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
     .nav-download:hover { border-color: var(--teal); color: var(--teal); }
     .menu-toggle { border-color: var(--line-bright); background: var(--surface); color: var(--ink); }
     .hero { background: var(--paper); color: var(--ink); }
@@ -237,7 +238,21 @@
     .hero-socials { display: flex; flex-wrap: wrap; gap: 17px; margin-top: 20px; }
     .hero-socials a { color: #d3d9e8; font-size: 12px; font-weight: 600; text-decoration: none; }
     .hero-socials a:hover { color: var(--teal); }
-    .hero-visual { position: relative; min-height: 335px; padding: 22px; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: radial-gradient(ellipse at 82% 10%, color-mix(in oklab, var(--teal) 14%, transparent), transparent 36%), var(--surface); }
+    .hero-visual { display: grid; min-height: 390px; place-items: center; overflow: visible; border: 0; background: transparent; }
+    .portrait-stage { position: relative; display: grid; width: min(100%, 400px); min-height: 390px; place-items: center; }
+    .portrait-halo { position: absolute; top: 24px; left: 50%; width: min(78%, 310px); aspect-ratio: 1; border: 1px solid color-mix(in oklab, var(--teal) 48%, var(--line)); border-radius: 50%; background: color-mix(in oklab, var(--teal) 20%, var(--surface)); transform: translateX(-50%); }
+    .portrait-placeholder { position: absolute; bottom: 0; left: 50%; display: flex; width: min(72%, 268px); height: 330px; flex-direction: column; align-items: center; justify-content: flex-end; overflow: hidden; border: 1px dashed var(--line-bright); border-bottom: 0; border-radius: 140px 140px 0 0; background: var(--panel-raised); transform: translateX(-50%); }
+    .portrait-avatar { display: flex; height: 230px; flex-direction: column; align-items: center; justify-content: center; }
+    .portrait-head { width: 76px; height: 76px; border: 2px solid color-mix(in oklab, var(--teal) 76%, var(--line-bright)); border-radius: 50%; background: color-mix(in oklab, var(--teal) 17%, var(--panel)); }
+    .portrait-shoulders { width: 156px; height: 90px; margin-top: 9px; border: 2px solid color-mix(in oklab, var(--teal) 68%, var(--line-bright)); border-bottom: 0; border-radius: 90px 90px 0 0; background: color-mix(in oklab, var(--teal) 13%, var(--panel)); }
+    .portrait-copy { position: relative; z-index: 1; display: grid; width: 100%; gap: 3px; padding: 15px 10px 17px; background: color-mix(in oklab, var(--surface) 92%, transparent); text-align: center; }
+    .portrait-copy strong { color: var(--ink); font-size: 12px; }
+    .portrait-copy span { color: var(--muted); font-size: 10px; }
+    .portrait-badge { position: absolute; z-index: 2; padding: 11px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); box-shadow: 0 10px 25px color-mix(in oklab, var(--paper) 50%, transparent); }
+    .portrait-badge strong { display: block; color: var(--teal); font-size: 17px; line-height: 1.15; }
+    .portrait-badge span { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
+    .portrait-badge-top { top: 107px; left: 0; }
+    .portrait-badge-bottom { right: 0; bottom: 45px; }
     .visual-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
     .visual-title { display: flex; align-items: center; gap: 9px; margin: 0; color: #e3e7f2; font-size: 12px; font-weight: 700; }
     .visual-icon { color: var(--teal); font-family: monospace; font-size: 14px; }
@@ -321,16 +336,18 @@
       .wrap { width: min(calc(100% - 48px), var(--content-width)); }
       .nav-links { gap: 15px; }
       .hero-inner { grid-template-columns: minmax(0, .9fr) minmax(290px, 1.1fr); gap: 28px; min-height: 420px; }
-      .hero-visual { min-height: 315px; padding: 17px; }
+      .hero-visual { min-height: 350px; }
+      .portrait-stage { min-height: 350px; }
+      .portrait-placeholder { height: 300px; }
       .profile-grid { gap: 28px; }
       .highlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .wrap { width: min(calc(100% - 36px), var(--content-width)); }
       .topbar, .nav-shell { min-height: 62px; }
-      .nav-download { min-height: 35px; margin-left: auto; padding: 7px 9px; font-size: 10px; }
+      .nav-download { order: 3; min-height: 35px; margin-left: auto; padding: 7px 9px; font-size: 10px; }
       .nav-shell { gap: 10px; }
-      .menu-toggle { width: 38px; height: 38px; }
+      .menu-toggle { order: 4; width: 38px; height: 38px; }
       .nav-links { top: 61px; right: -18px; left: -18px; display: none; gap: 0; padding: 8px 18px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
       .nav-links.is-open { display: flex; flex-direction: column; }
       .nav-links a { padding: 11px 7px; border-bottom: 1px solid var(--line); }
@@ -339,9 +356,17 @@
       h1 { max-width: 520px; font-size: 45px; }
       .hero-role { font-size: 18px; }
       .hero-summary { font-size: 13px; }
-      .hero-visual { min-height: 290px; }
-      .visual-main { grid-template-columns: 120px 1fr; gap: 12px; }
-      .visual-number { font-size: 32px; }
+      .hero-visual { min-height: 330px; }
+      .portrait-stage { width: min(100%, 350px); min-height: 330px; }
+      .portrait-halo { top: 17px; width: min(78%, 265px); }
+      .portrait-placeholder { width: min(72%, 235px); height: 285px; }
+      .portrait-avatar { height: 198px; }
+      .portrait-head { width: 64px; height: 64px; }
+      .portrait-shoulders { width: 135px; height: 76px; }
+      .portrait-badge { padding: 9px 10px; }
+      .portrait-badge-top { top: 82px; left: 0; }
+      .portrait-badge-bottom { right: 0; bottom: 34px; }
+      .portrait-badge strong { font-size: 15px; }
       .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .metric { padding: 14px 12px; }
       .metric:nth-child(odd) { border-left: 1px solid var(--line); }
@@ -392,10 +417,16 @@
           </div>
           <div class="hero-socials"><a href="https://www.linkedin.com/in/abhilashpramod" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:abhilash.pramod@outlook.com">Email ↗</a></div>
         </div>
-        <aside class="hero-visual reveal" aria-label="Production reliability metrics">
-          <div class="visual-header"><p class="visual-title"><span class="visual-icon" aria-hidden="true">&lt;/&gt;</span> Production reliability</p><span class="visual-status">SYSTEMS STABLE</span></div>
-          <div class="visual-main"><div><p class="visual-number-label">Critical release availability</p><p class="visual-number">99.99%</p><p class="visual-caption">↑ Blue-green delivery</p></div><div class="signal-chart" role="img" aria-label="Illustrative availability trend"><span class="signal-bar"></span><span class="signal-bar"></span><span class="signal-bar"></span><span class="signal-bar"></span><span class="signal-bar"></span><span class="signal-bar"></span><span class="signal-bar"></span><span class="signal-bar"></span><span class="signal-bar"></span></div></div>
-          <div class="visual-footer"><div class="visual-stat"><strong>18+</strong><span>microservices in release pipelines</span></div><div class="visual-stat"><strong>15 min</strong><span>rollback time, down from 45</span></div><div class="visual-stat"><strong>&lt;1 hr</strong><span>disaster recovery target</span></div></div>
+        <aside class="hero-visual reveal" aria-label="Portrait placeholder and career highlights">
+          <div class="portrait-stage">
+            <div class="portrait-halo" aria-hidden="true"></div>
+            <div class="portrait-placeholder" role="img" aria-label="Portrait photo placeholder: add your photo here later">
+              <div class="portrait-avatar" aria-hidden="true"><span class="portrait-head"></span><span class="portrait-shoulders"></span></div>
+              <div class="portrait-copy"><strong>Portrait photo</strong><span>Add your photo here later</span></div>
+            </div>
+            <div class="portrait-badge portrait-badge-top"><strong>11+</strong><span>Years of experience</span></div>
+            <div class="portrait-badge portrait-badge-bottom"><strong>99.99%</strong><span>Critical release availability</span></div>
+          </div>
         </aside>
       </div>
     </section>
